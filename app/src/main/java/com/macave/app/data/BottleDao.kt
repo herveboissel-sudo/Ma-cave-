@@ -8,7 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
-data class TypeCount(val key: String, val total: Int)
+data class TypeCount(val label: String, val total: Int)
 
 @Dao
 interface BottleDao {
@@ -37,16 +37,16 @@ interface BottleDao {
     @Query("DELETE FROM bottles WHERE id = :id")
     suspend fun deleteById(id: Long)
 
-    @Query("SELECT wineType AS key, SUM(quantity) AS total FROM bottles GROUP BY wineType ORDER BY total DESC")
+    @Query("SELECT wineType AS label, SUM(quantity) AS total FROM bottles GROUP BY wineType ORDER BY total DESC")
     fun observeCountsByType(): Flow<List<TypeCount>>
 
-    @Query("SELECT region AS key, SUM(quantity) AS total FROM bottles WHERE region != '' GROUP BY region ORDER BY total DESC")
+    @Query("SELECT region AS label, SUM(quantity) AS total FROM bottles WHERE region != '' GROUP BY region ORDER BY total DESC")
     fun observeCountsByRegion(): Flow<List<TypeCount>>
 
-    @Query("SELECT cepage AS key, SUM(quantity) AS total FROM bottles WHERE cepage != '' GROUP BY cepage ORDER BY total DESC")
+    @Query("SELECT cepage AS label, SUM(quantity) AS total FROM bottles WHERE cepage != '' GROUP BY cepage ORDER BY total DESC")
     fun observeCountsByCepage(): Flow<List<TypeCount>>
 
-    @Query("SELECT cellar AS key, SUM(quantity) AS total FROM bottles WHERE cellar != '' GROUP BY cellar ORDER BY total DESC")
+    @Query("SELECT cellar AS label, SUM(quantity) AS total FROM bottles WHERE cellar != '' GROUP BY cellar ORDER BY total DESC")
     fun observeCountsByCellar(): Flow<List<TypeCount>>
 
     @Query("SELECT SUM(quantity) FROM bottles")

@@ -64,11 +64,12 @@ fun StatsScreen(viewModel: MaCaveViewModel = viewModel()) {
         CountSection(title = "Par type de vin") {
             val max = byType.maxOfOrNull { it.total } ?: 0
             byType.forEach { entry ->
+                val type = WineType.entries.firstOrNull { it.name == entry.label }
                 CountBar(
-                    label = WineType.entries.firstOrNull { it.name == entry.key }?.label ?: entry.key,
+                    label = type?.label ?: entry.label,
                     count = entry.total,
                     max = max,
-                    barColor = WineType.entries.firstOrNull { it.name == entry.key }?.color ?: WineRed
+                    barColor = type?.color ?: WineRed
                 )
             }
         }
