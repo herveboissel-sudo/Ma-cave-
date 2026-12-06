@@ -77,14 +77,14 @@ fun StatsScreen(viewModel: MaCaveViewModel = viewModel()) {
         CountSection(title = "Par région") {
             val max = byRegion.maxOfOrNull { it.total } ?: 0
             byRegion.take(12).forEach { entry ->
-                CountBar(label = entry.key, count = entry.total, max = max)
+                CountBar(label = entry.label, count = entry.total, max = max)
             }
         }
 
         CountSection(title = "Par cépage") {
             val max = byCepage.maxOfOrNull { it.total } ?: 0
             byCepage.take(12).forEach { entry ->
-                CountBar(label = entry.key, count = entry.total, max = max)
+                CountBar(label = entry.label, count = entry.total, max = max)
             }
         }
 
@@ -92,7 +92,7 @@ fun StatsScreen(viewModel: MaCaveViewModel = viewModel()) {
             CountSection(title = "Par cave / armoire") {
                 val max = byCellar.maxOfOrNull { it.total } ?: 0
                 byCellar.forEach { entry ->
-                    CountBar(label = entry.key, count = entry.total, max = max)
+                    CountBar(label = entry.label, count = entry.total, max = max)
                 }
             }
         }
