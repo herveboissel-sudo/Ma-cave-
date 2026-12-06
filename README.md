@@ -48,11 +48,16 @@ Si la première ligne n'est pas un en-tête reconnu, l'ordre de colonnes par dé
 Ouvrez le dossier dans **Android Studio** (Ladybug ou plus récent), puis :
 
 ```bash
-./gradlew assembleDebug      # génère app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest  # lance les tests unitaires
+gradle wrapper --gradle-version 8.7   # régénère gradlew (jar du wrapper non versionné)
+./gradlew assembleDebug               # génère app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest           # lance les tests unitaires
 ```
 
 Prérequis : JDK 17, Android SDK 35.
+
+> Le fichier binaire `gradle/wrapper/gradle-wrapper.jar` n'est pas versionné : exécutez
+> `gradle wrapper --gradle-version 8.7` une fois (ou laissez le workflow GitHub Actions
+> `.github/workflows/android-ci.yml` le faire : il lance les tests et publie l'APK en artifact).
 
 ## Structure du code
 
